@@ -1,0 +1,5 @@
+FROM php:8.3-cli
+
+WORKDIR /workshop1
+
+CMD ["php",  "-S", "0.0.0.0:8085", "-t", "/workshop1"]
