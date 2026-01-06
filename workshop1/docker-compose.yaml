@@ -1,0 +1,15 @@
+services:
+  workshop1:
+    image: chungseng/workshop1:v1
+    build: .
+    expose:
+      - "8085"
+    volumes:
+      - .:/workshop1
+  envoy:
+    image: envoyproxy/envoy:dev-06fb3da5fd0e8a3db1ae4cb511aa7a78a5d0422c
+    ports:
+      - "5001:8080"
+    volumes:
+      - ./envoy.yaml:/etc/envoy/envoy.yaml
+
